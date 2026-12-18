@@ -1,0 +1,27 @@
+name: Сборка мода
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+
+      - name: Установить Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Собрать мод
+        run: chmod +x gradlew && ./gradlew build
+
+      - name: Сохранить готовый мод
+        uses: actions/upload-artifact@v4
+        with:
+          name: fpsunlocker-mod
+          path: build/libs/*.jar
